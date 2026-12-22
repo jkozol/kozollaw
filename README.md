@@ -20,14 +20,14 @@ Needs Node 22 or later.
 
 Then open `dist/index.html`. Do not edit `dist/`; it is rebuilt every time.
 
-## Cloudflare Pages settings
+## Hosting
 
-- Build command: `npm run build`
-- Build output directory: `dist`
+Cloudflare runs the site as a Worker named `kozollaw` and redeploys it on every push to `main`. The build
+command should be `npm run build`, and only `dist/` should be served.
 
-Every save in Pages CMS is a commit, and Cloudflare Pages rebuilds the site from it. If something required
+Every save in Pages CMS is a commit, and Cloudflare rebuilds the site from it. If something required
 is empty or a photo is missing, the build stops and the live site stays as it was.
 
 ## Undo an edit
 
-Find the commit in the GitHub history and revert it, or roll back to an earlier deployment in Cloudflare Pages.
+Find the commit in the GitHub history and revert it, or roll back to an earlier deployment in Cloudflare.
