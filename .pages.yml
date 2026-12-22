@@ -1,0 +1,130 @@
+# The editing forms Eric sees in Pages CMS. Each entry edits one file in content/.
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png, webp]
+  maxsize: 1MB
+  rename: safe
+
+content:
+  - name: first_screen
+    label: First screen
+    type: file
+    path: content/first_screen.json
+    operations: false
+    fields:
+      - { name: headline, label: Headline, type: string, required: true, description: 'Keep it to about 16 characters so it fits on one line.' }
+      - { name: introduction, label: Introduction, type: text, required: true }
+      - { name: button, label: Red button, type: string, required: true }
+      - { name: beside_button, label: Text beside the button, type: string, required: true }
+      - { name: photo, label: Main photo, type: image, required: true, description: 'Upright photo, for example 1040 by 1300 pixels.' }
+      - { name: phone_photo, label: Small round photo for phones, type: image, required: true, description: 'Square photo, for example 480 by 480 pixels.' }
+
+  - name: case
+    label: Do I have a case?
+    type: file
+    path: content/case.json
+    operations: false
+    fields:
+      - &question { name: question, label: Question, type: string, required: true, description: 'Also shown in the menu on the first screen.' }
+      - &short_answer { name: short_answer, label: Short answer in large type, type: text, required: true }
+      - name: practice_areas
+        label: Practice areas
+        type: string
+        required: true
+        list: { min: 1 }
+        description: 'Lowercase. These also fill the topic menu in the contact form.'
+      - &details { name: details, label: More detail, type: text, required: true, description: 'Leave a blank line to start a new paragraph.' }
+
+  - name: cost
+    label: Can I afford a lawyer?
+    type: file
+    path: content/cost.json
+    operations: false
+    fields:
+      - *question
+      - *short_answer
+      - *details
+
+  - name: about
+    label: Who is Eric Kozol?
+    type: file
+    path: content/about.json
+    operations: false
+    fields:
+      - *question
+      - *short_answer
+      - *details
+      - { name: photo, label: Photo, type: image, required: true }
+      - name: facts
+        label: Profile facts
+        type: object
+        required: true
+        list: { min: 1 }
+        description: 'For example, law school or bar admissions.'
+        fields:
+          - { name: label, label: Label, type: string, required: true }
+          - { name: text, label: Text, type: string, required: true }
+      - { name: linkedin, label: LinkedIn address, type: string, required: true, description: 'Must start with https://' }
+
+  - name: court
+    label: What if it goes to court?
+    type: file
+    path: content/court.json
+    operations: false
+    fields:
+      - *question
+      - *short_answer
+      - name: steps
+        label: Steps
+        type: string
+        required: true
+        list: { min: 1, max: 4 }
+
+  - name: family
+    label: When you’re not working
+    type: file
+    path: content/family.json
+    operations: false
+    fields:
+      - { name: question, label: Question, type: string, required: true }
+      - *short_answer
+      - *details
+      - name: quotes
+        label: Family quotes
+        type: object
+        list: true
+        description: 'Quotation marks are added for you.'
+        fields:
+          - { name: quote, label: Quote, type: string, required: true }
+          - { name: name, label: Name, type: string, required: true }
+
+  - name: get_started
+    label: How do I get started?
+    type: file
+    path: content/get_started.json
+    operations: false
+    fields:
+      - *question
+      - { name: introduction, label: Introduction, type: text, required: true }
+      - { name: above_send_button, label: Text above the Send button, type: text, required: true }
+      - { name: legal_notice, label: Legal notice under the Send button, type: text, required: true }
+
+  - name: contact
+    label: Phone, email and address
+    type: file
+    path: content/contact.json
+    operations: false
+    fields:
+      - { name: phone, label: Phone, type: string, required: true, description: 'Used everywhere on the site, including the Call button.' }
+      - { name: email, label: Email, type: string, required: true, description: 'Shown on the site. This does not change where the contact form is sent.' }
+      - { name: address, label: Address, type: text, required: true }
+
+  - name: search
+    label: Google search result
+    type: file
+    path: content/search.json
+    operations: false
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: description, label: Description, type: text, required: true, description: 'One or two sentences, about 160 characters.' }

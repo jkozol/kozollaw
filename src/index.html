@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ search.title }}</title>
+<meta name="description" content="{{ search.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300..600&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header class="hero" id="home">
+  <div class="sky"><img src="images/harbor.jpg" alt="Boston skyline seen across the harbor in morning mist"></div>
+  <div class="top pad">
+    <b><a href="#home">Kozol Law Offices</a></b>
+    <nav aria-label="Main"><a href="#eric">About Eric</a><a href="#contact">Contact</a><a class="tel" href="{{ contact.phone | tel }}">{{ contact.phone }}</a></nav>
+  </div>
+  <div class="open pad">
+    <h1>{{ first_screen.headline }}</h1>
+    <picture><source media="(max-width:600px)" srcset="{{ first_screen.phone_photo | image }}"><img src="{{ first_screen.photo | image }}" alt="Eric Kozol outside a Boston courthouse"></picture>
+    <p>{{ first_screen.introduction }}</p>
+    <div class="acts"><a class="btn" href="#write">{{ first_screen.button }}</a><span>{{ first_screen.beside_button }}</span></div>
+  </div>
+  <nav class="index pad" aria-label="Questions">
+    <p>You may be wondering</p>
+    <ul>
+      <li><a href="#help">{{ case.question }}</a></li>
+      <li><a href="#cost">{{ cost.question }}</a></li>
+      <li><a href="#eric">{{ about.question }}</a></li>
+      <li><a href="#court">{{ court.question }}</a></li>
+      <li><a href="#contact">{{ get_started.question }}</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="qa pad" id="help">
+  <h2>{{ case.question }}</h2>
+  <div>
+    <p class="short">{{ case.short_answer }}</p>
+    <p class="more areas">I focus primarily on {% for area in case.practice_areas %}<a href="#write">{{ area }}</a>{% if loop.revindex > 2 %}, {% elif loop.revindex == 2 %} and {% endif %}{% endfor %} law.</p>
+    <div class="more">
+      {%- for text in case.details | paragraphs %}
+      <p>{{ text }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="qa pad" id="cost">
+  <h2>{{ cost.question }}</h2>
+  <div>
+    <p class="short">{{ cost.short_answer }}</p>
+    <div class="more">
+      {%- for text in cost.details | paragraphs %}
+      <p>{{ text }}</p>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="who dark" id="eric">
+  <img src="{{ about.photo | image }}" alt="Eric Kozol in a blue suit outside a Boston courthouse" loading="lazy">
+  <div>
+    <h2>{{ about.question }}</h2>
+    <p class="short">{{ about.short_answer }}</p>
+    <div class="more">
+      {%- for text in about.details | paragraphs %}
+      <p>{{ text }}</p>
+      {%- endfor %}
+    </div>
+    <dl class="facts">
+      {%- for fact in about.facts %}
+      <dt>{{ fact.label }}</dt><dd>{{ fact.text }}</dd>
+      {%- endfor %}
+      <dt>Profile</dt><dd><a href="{{ about.linkedin }}">LinkedIn</a></dd>
+    </dl>
+  </div>
+</section>
+
+<section class="qa pad" id="court">
+  <h2>{{ court.question }}</h2>
+  <div>
+    <p class="short">{{ court.short_answer }}</p>
+    <ol class="steps">{% for step in court.steps %}<li>{{ step }}</li>{% endfor %}</ol>
+  </div>
+</section>
+
+<section class="qa pad" id="family">
+  <h2>{{ family.question }}</h2>
+  <div>
+    <p class="short">{{ family.short_answer }}</p>
+    <div class="more">
+      {%- for text in family.details | paragraphs %}
+      <p>{{ text }}</p>
+      {%- endfor %}
+    </div>
+    {% if family.quotes.length %}<div class="kids">{% for item in family.quotes %}<blockquote>“{{ item.quote }}”<cite>{{ item.name }}</cite></blockquote>{% endfor %}</div>{% endif %}
+  </div>
+</section>
+</main>
+
+<section class="contact dark pad" id="contact">
+  <div class="g">
+    <div>
+      <h2>{{ get_started.question }}</h2>
+      <p class="start">{{ get_started.introduction }}</p>
+      <p class="or">Would you rather talk?</p>
+      <a class="big" href="{{ contact.phone | tel }}">{{ contact.phone }}</a>
+      <a href="mailto:{{ contact.email }}">{{ contact.email }}</a>
+      <address>{% for line in contact.address | lines %}{{ line }}{% if not loop.last %}<br>{% endif %}{% endfor %}</address>
+    </div>
+    <form id="write" action="https://formspree.io/xzbjnrzo" method="POST">
+      <input type="hidden" name="_subject" value="New inquiry from the Kozol Law website">
+      <fieldset>
+        <legend>Your situation</legend>
+        <div class="f full"><label for="topic">What is it about?</label><select id="topic" name="Topic"><option>Not sure yet</option></select></div>
+        <div class="f full">
+          <label for="situation">What is going on?</label>
+          <div class="tips" id="tips">Write it the way you would tell a friend. It helps to include:
+            <ul><li>What happened, and when</li><li>Who is involved, such as people, companies or insurers</li><li>What has been done so far</li><li>Any letters, contracts or court papers you have</li></ul>
+          </div>
+          <textarea id="situation" name="Situation" aria-describedby="tips" required></textarea>
+        </div>
+        <div class="f full"><label for="goal">What would you like to happen?</label><small id="goalnote">For example, to be paid what you are owed, to settle a dispute, or just to know where you stand.</small><textarea id="goal" name="Hoped-for outcome" aria-describedby="goalnote"></textarea></div>
+        <div class="f full"><label for="deadline">Is there a deadline or court date?</label><small id="deadnote">If something is due soon, please call as well.</small><input id="deadline" name="Deadline or court date" aria-describedby="deadnote"></div>
+      </fieldset>
+      <fieldset>
+        <legend>How to reach you</legend>
+        <div class="f full"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="phone">Phone</label><input id="phone" name="Phone" type="tel" autocomplete="tel"></div>
+        <div class="f full" role="radiogroup" aria-labelledby="reach"><span class="q" id="reach">What is the best way to reach you?</span>
+          <div class="pick"><label><input type="radio" name="Best way to reach" value="Either" checked><span>Either is fine</span></label><label><input type="radio" name="Best way to reach" value="Phone" id="byphone"><span>Phone</span></label><label><input type="radio" name="Best way to reach" value="Email"><span>Email</span></label></div>
+        </div>
+      </fieldset>
+      <label class="trap" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <div class="send">
+        <p>{{ get_started.above_send_button }}</p>
+        <button class="btn">Send to Eric</button>
+        <p class="fine">{{ get_started.legal_notice }}</p>
+      </div>
+    </form>
+  </div>
+  <footer><span>© {{ year }} Kozol Law Offices, P.C. All rights reserved.</span><span>Eric J. Kozol, Esq., LICSW</span><a href="{{ about.linkedin }}">LinkedIn</a><span>Website by Jacob Kozol</span></footer>
+</section>
+<div class="dock"><a class="btn" href="{{ contact.phone | tel }}">Call</a><a class="btn alt" href="#write">Write</a></div>
+</body>
+</html>
