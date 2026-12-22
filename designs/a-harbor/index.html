@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kozol Law Offices, P.C.</title>
+<meta name="description" content="Kozol Law Offices, P.C., founded by Eric J. Kozol, Esq., LICSW. Legal services and counseling for people and small businesses in Massachusetts. Free initial consultation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--fog:#e9ebea;--white:#fbfcfb;--water:#1b2221;--ink:#1f2625;--mute:#59615f;--lichen:#d3dc8c;--line:#c3c8c6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.65 Figtree,system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:350;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,4.2vw,54px)}
+p{margin:0 0 1.1em}
+p:last-child{margin-bottom:0}
+:focus-visible{outline:3px solid #6f7d18;outline-offset:3px}
+.wrap{max-width:1280px;margin-inline:auto;padding-inline:max(20px,5vw)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:var(--lichen);color:var(--water);font:600 16px Figtree,sans-serif;text-decoration:none;border:0;border-radius:2px;cursor:pointer}
+.btn:hover{background:#e2eaa3}
+
+/* Opening: the skyline stays clear, the words sit on the water */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;color:#fff;background:var(--water);isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 20%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to bottom,#1b222166 0,transparent 22%,transparent 46%,#1b2221e0 86%,var(--water))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:22px;width:100%}
+.name{font:400 23px Newsreader,serif;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:30px}
+nav a{text-decoration:none;padding:11px 0}
+nav a:hover{text-decoration:underline}
+.hero h1{font-size:clamp(44px,7.2vw,104px);line-height:.98;letter-spacing:-.03em}
+.hero .under{display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:28px 60px;align-items:end;margin-top:26px;padding-bottom:clamp(32px,5vw,60px);width:100%}
+.hero .under p{font-size:clamp(18px,1.6vw,21px);max-width:36em;line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.acts .tel{font-size:19px;padding:10px 0}
+
+.about{padding-block:clamp(72px,10vw,150px)}
+.about .lead{font:350 clamp(26px,3.2vw,42px)/1.28 Newsreader,serif;letter-spacing:-.012em;max-width:26em;text-wrap:pretty}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 72px;margin-top:clamp(36px,5vw,68px);max-width:1040px;margin-left:auto}
+
+.areas{background:var(--fog);padding-block:clamp(64px,8vw,120px)}
+.areas ul{list-style:none;margin:clamp(28px,4vw,52px) 0 0;padding:0;columns:2;column-gap:72px}
+.areas li{break-inside:avoid;font:350 clamp(25px,2.7vw,36px)/1.2 Newsreader,serif;padding:18px 0;border-top:1px solid var(--line)}
+.areas p{margin-top:34px;color:var(--mute);max-width:38em}
+
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--water);color:#e6eae8}
+.bio img{width:100%;height:100%;min-height:560px;object-fit:cover;object-position:45% 80%}
+.bio div{padding:clamp(48px,7vw,120px) clamp(20px,6vw,100px);align-self:center;max-width:760px}
+.bio h2{color:#fff;margin-bottom:.7em}
+.bio .creed{font:italic 350 clamp(23px,2.1vw,30px)/1.35 Newsreader,serif;color:var(--lichen);margin:1.4em 0 0}
+
+.family{padding-top:clamp(72px,9vw,130px)}
+.family .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 72px;margin-bottom:clamp(36px,5vw,64px)}
+.family .pic{width:100%;aspect-ratio:2.1;object-fit:cover;object-position:50% 48%}
+.kids{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) ;gap:24px 72px;padding-block:44px clamp(64px,8vw,110px)}
+.kids blockquote{margin:0;font:italic 350 clamp(26px,2.8vw,38px)/1.2 Newsreader,serif}
+.kids cite{display:block;font:400 16px Figtree,sans-serif;color:var(--mute);margin-top:10px}
+
+.contact{background:var(--water);color:#e6eae8;padding-block:clamp(64px,9vw,130px) 32px}
+.contact h2{color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:52px 90px}
+.info{margin-top:28px}
+dl{margin:34px 0 0}
+dt{color:#a4adaa;font-size:15px}
+dd{margin:0 0 20px;font-size:20px;overflow-wrap:anywhere}
+form{display:grid;gap:22px;align-content:start}
+label{display:grid;gap:7px;font-size:15px;color:#c3cac7}
+input,textarea{font:17px Figtree,sans-serif;color:#fff;background:#2a3331;border:1px solid #7c8784;border-radius:2px;padding:14px;width:100%}
+textarea{min-height:170px;resize:vertical}
+form .btn{justify-self:start}
+.contact :focus-visible,.hero :focus-visible{outline-color:var(--lichen)}
+footer{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;margin-top:clamp(56px,8vw,100px);padding-top:24px;border-top:1px solid #46504d;font-size:15px;color:#a4adaa}
+
+@media(max-width:820px){
+ .hero .under,.cols,.bio,.family .txt,.grid{grid-template-columns:minmax(0,1fr)}
+ .areas ul{columns:1}
+ .bio img{min-height:0;aspect-ratio:1}
+ .family .pic{aspect-ratio:1.15}
+}
+@media(max-width:600px){nav a:not(:last-child){display:none}.kids{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="home">
+  <img src="../images/harbor.jpg" alt="Boston skyline seen across the harbor in fog">
+  <div class="wrap top">
+    <a class="name" href="#home">Kozol Law</a>
+    <nav aria-label="Main"><a href="#about">About</a><a href="#areas">Practice areas</a><a href="#eric">Eric Kozol</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="wrap" style="width:100%">
+    <h1>Kozol Law Offices</h1>
+    <div class="under">
+      <p>Legal services and counseling for people and small businesses that have been injured, deceived or cheated. Founded by Eric J. Kozol, Esq., LICSW.</p>
+      <div class="acts"><a class="btn" href="#contact">Free consultation</a><a class="tel" href="tel:+16172567520">617 256 7520</a></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="about wrap" id="about">
+  <p class="lead">I established Kozol Law Offices in March 2001 to protect people and small businesses in real estate, transactional and business organization matters, and to represent their interests in legal disputes.</p>
+  <div class="cols">
+    <p>That work runs from pre-litigation claims or defenses into and through the civil litigation process in the Massachusetts state and federal courts including, if necessary, through trial or arbitration and all appeals.</p>
+    <p>I believe one of my most important roles is to educate you about the law as it may affect you and your particular situation, and I am happy to discuss your situation or questions at any time (well, let’s make that between 8 a.m. and 10 p.m.).</p>
+  </div>
+</section>
+
+<section class="areas" id="areas">
+  <div class="wrap">
+    <h2>Practice areas</h2>
+    <ul><li>Real estate</li><li>Personal injury</li><li>Business</li><li>Employment</li><li>Insurance</li><li>Health</li><li>Family and matrimonial</li></ul>
+    <p>These are my primary focus, although I do offer representation in an array of adjunct matters. If yours isn’t listed, please ask.</p>
+  </div>
+</section>
+
+<section class="bio" id="eric">
+  <img src="../images/portrait-tall.jpg" alt="Eric Kozol in a blue suit outside a Boston courthouse" loading="lazy">
+  <div>
+    <h2>Decades of experience</h2>
+    <p>I am a third-generation Boston lawyer who learned the basics of practicing law from my father, grandfather, and several other lawyer relatives. My mother was a college English professor and my grandmother a high school English teacher and, therefore, from an early age I was instilled with the importance of becoming a skilled writer, which I continuously work to hone and improve.</p>
+    <p>It’s hard to believe that it’s been over 30 years since I graduated from law school, as I feel like I am constantly learning and developing as a lawyer and just “becoming worth my salt.” In that time, I have developed certain principles that I try to live by in my practice.</p>
+    <p class="creed">I strive to always be meticulous, compassionate, straightforward, and honest. I believe there is no substitute for hard work, yet I also try to always maintain a sense of humor and humility in the practice of law, as well as in life.</p>
+  </div>
+</section>
+
+<section class="family">
+  <div class="wrap txt">
+    <h2>A family man</h2>
+    <div>
+      <p>I live in the greater Boston area with my wife, Lisa, who works in real estate development and financing, and our dog, Rosie, who is a professional food beggar. I also have two adult children: Jacob, who is a software engineer in Berlin, Germany (and who created this website for me), and Eva, who works as a senior lab technician for the Massachusetts Water Resources Authority.</p>
+      <p>I am a big Boston sports fan and am just as happy to discuss sports (at no charge) as I am to discuss a complex legal matter.</p>
+    </div>
+  </div>
+  <img class="pic" src="../images/paris.jpg" alt="Eric and his wife Lisa on a bridge over the Seine, with Notre-Dame behind them" loading="lazy">
+  <div class="wrap kids">
+    <blockquote>“My dad is the best.”<cite>Jacob Kozol, son</cite></blockquote>
+    <blockquote>“He really is.”<cite>Eva Kozol, daughter</cite></blockquote>
+  </div>
+</section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <h2>There is never a charge for an initial consultation</h2>
+        <div class="info">
+          <p>I frequently utilize creative fee arrangements in any situation in which a contingent, hybrid, reduced or limited representation fee may be possible.</p>
+          <p>I am easily accessible by cell phone or email, and any voicemail messages or emails will be responded to within one business day.</p>
+        </div>
+        <dl>
+          <dt>Phone</dt><dd><a href="tel:+16172567520">617 256 7520</a></dd>
+          <dt>Email</dt><dd><a href="mailto:erickozol@yahoo.com">erickozol@yahoo.com</a></dd>
+          <dt>Address</dt><dd>95 South Bradford Street<br>North Andover, MA 01845</dd>
+        </dl>
+      </div>
+      <form action="https://formspree.io/xzbjnrzo" method="POST">
+        <label for="name">Name<input id="name" name="name" autocomplete="name" required></label>
+        <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+        <label for="message">Message<textarea id="message" name="message" required></textarea></label>
+        <button class="btn">Send message</button>
+      </form>
+    </div>
+    <footer><span>© 2026 Kozol Law Offices, P.C. All rights reserved.</span><a href="https://www.linkedin.com/in/kozollaw/">LinkedIn</a><span>Website by Jacob Kozol</span></footer>
+  </div>
+</section>
+</body>
+</html>
